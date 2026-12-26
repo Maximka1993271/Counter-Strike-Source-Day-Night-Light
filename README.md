@@ -1,8 +1,10 @@
 ![Day Night Light — Counter-Strike: Source](Screenshot/night_preview.webp)
 
-<h1 align="center">Day Night Light</h1>
+# Day Night Light
+
 <p align="center">Динамический цикл дня и ночи для Counter-Strike: Source</p>
-<p align="center"><b>SourcePawn 1.12 · SourceMod 1.12 · Metamod:Source 1.12</b></p>
+
+**SourcePawn 1.12 · SourceMod 1.12 · Metamod:Source 1.12**
 
 Day Night Light (Day Cycle 2.0) автоматически переключает освещение между днём и ночью. Ночь применяется ко всем игрокам без необходимости перезаходить на сервер.
 
