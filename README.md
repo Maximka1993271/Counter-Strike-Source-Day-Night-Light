@@ -1,4 +1,4 @@
-![Day Night Light — Counter-Strike: Source](night_preview.webp)
+![Day Night Light — Counter-Strike: Source](Screenshot/night_preview.webp)
 
 <h1 align="center">Day Night Light</h1>
 <p align="center">Динамический цикл дня и ночи для Counter-Strike: Source</p>

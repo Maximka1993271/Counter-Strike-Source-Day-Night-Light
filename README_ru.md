@@ -1,6 +1,6 @@
 # Day Cycle 2.0 — день и ночь для CS:S
 
-![Day Night Light — сравнение дня и ночи](night_preview.webp)
+![Day Night Light — сравнение дня и ночи](Screenshot/night_preview.webp)
 
 Ночь наступает автоматически и сразу для всех игроков, без перезахода на сервер.
 
