@@ -1,4 +1,4 @@
-![Day Night Light — Counter-Strike: Source](assets/day-night-light-cover.jpg)
+![Day Night Light — Counter-Strike: Source](assets/night_preview.webp)
 
 <h1 align="center">Day Night Light</h1>
 <p align="center">Динамический цикл дня и ночи для Counter-Strike: Source</p>
