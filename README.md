@@ -1,48 +1,80 @@
-Day Cycle v2.0 — Automatic Day & Night for Counter-Strike: Source
+![Day Night Light — Counter-Strike: Source](Screenshot/night_preview.webp)
 
-A SourceMod plugin for Counter-Strike: Source that brings smooth, server-wide day and night cycles without requiring players to reconnect. Unlike legacy lighting tweaks that rely on map-load rebuilds, Day Cycle v2.0 applies live visual layers so transitions happen in real time.
+<h1 align="center">Day Night Light</h1>
 
---- Features ---
-* Automatic cycle by timer or real server clock
-* Instant, reconnect-free application for all connected players
-* Smooth transitions combining screen fade, color correction, and fog
-* Custom night skyboxes (2cliff and ntdm2_) with sun toggling
-* HUD-safe handling across death, respawn, team changes, and flashbangs
-* Admin overrides and live config reload (!night, !day, !daycycle_auto, !daycycle_reload)
-* Player status command (!daycycle) showing time until the next phase
-* FastDL-friendly asset layout (.bz2 support for materials/correction and skyboxes)
+<p align="center">Динамический цикл дня и ночи для Counter-Strike: Source</p>
 
---- Requirements & Compatibility ---
-* Game: Counter-Strike: Source (App ID 240, Build ID 27426680)
-* SourceMod: 1.12.0.7265
-* Metamod:Source: 1.12.0-dev+1231
-* SourcePawn API: v1 = 5, v2 = 16
+**SourcePawn 1.12 · SourceMod 1.12 · Metamod:Source 1.12**
 
---- Installation ---
-1. Remove any legacy daycycle.smx and daycycle.cfg files.
-2. Copy addons/, cfg/, and materials/ into cstrike/.
-3. Change the map once so clients download the skybox and color correction files (~1.7 MB).
-4. Verify sv_allowdownload 1 and your FastDL setup.
-5. Trigger !night or !day to test, or let the schedule run.
+Day Night Light (Day Cycle 2.0) автоматически переключает освещение между днём и ночью. Ночь применяется ко всем игрокам без необходимости перезаходить на сервер.
 
---- Configuration (cfg/sourcemod/daycycle.cfg) ---
-sm_daycycle_mode 0            - 0 = timer (10 min day, 5 min night), 1 = server clock (night 22-6)
-sm_daycycle_darkness 135      - Screen fade intensity (0-230)
-sm_daycycle_transition 30     - Transition duration in seconds
-sm_daycycle_night_sky "2cliff"- Night skybox (2cliff or ntdm2_)
-sm_daycycle_colorcorrection 1 - Bluish night color correction
-sm_daycycle_fog 1             - Black distance fog during night
+## Проверочная среда
 
---- Commands ---
-!daycycle        [All]            Time remaining until night or sunrise
-!night           [Admin]          Force night immediately
-!day             [Admin]          Force day immediately
-!daycycle_auto   [Admin]          Return to the automatic schedule
-!daycycle_reload [Admin (config)] Reload daycycle.cfg
+| Компонент | Версия / идентификатор |
+|---|---|
+| Counter-Strike: Source | App ID 240 |
+| Build ID | 27426680 |
+| SourceMod, указанный для сервера | 1.12.0.7253 |
+| Metamod:Source, указанный для сервера | 1.12.0-dev+1226 |
+| SourceMod — вывод `sm version` | 1.12.0.7265 |
+| Metamod:Source — вывод `meta version` | 1.12.0-dev+1231 |
 
---- Notes ---
-* Bots track targets in the dark the same way as during the day (engine limitation).
-* Clients who disable color correction locally will see roughly 3x brighter nights.
-* Verified on CS:S build 27426680 with SourceMod 1.12.0.7265 and Metamod:Source 1.12.0-dev+1231.
+В выводе `sm version` также указаны SourcePawn Engine 1.12.0.7265 (jit-x86), API v1 = 5 / v2 = 16 и сборка от 9 декабря 2026 года. В выводе `meta version` указаны Plugin interface 16:14, SourceHook 5:5 и сборка от 25 ноября 2026 года. Подробности и исходные идентификаторы сборок приведены в [README_ru.md](README_ru.md).
 
-Feedback and bug reports are welcome!
+## Возможности
+
+- Автоматическое чередование дня и ночи по таймеру или часам сервера.
+- Плавная смена освещения без перезахода уже подключённых игроков.
+- Ночная цветокоррекция и затемнение экрана.
+- Чёрный туман для ограничения видимости вдали.
+- Ночное небо и отключение солнца.
+- Ручное включение дня или ночи администраторами.
+- Сохранение текущего режима при возрождении и подключении новых игроков.
+
+## Установка
+
+1. Удалите старые `addons/sourcemod/plugins/daycycle.smx` и `cfg/sourcemod/daycycle.cfg`, если они установлены. Файл `cfg/sourcemod/lightstyle.txt` больше не используется.
+2. Скопируйте папки `addons`, `cfg` и `materials` из архива плагина в каталог `cstrike/` сервера.
+3. Один раз смените карту, чтобы клиенты загрузили ночное небо и материалы цветокоррекции (около 1,7 МБ). Уже подключённые игроки получат их после смены карты.
+4. Убедитесь, что включено скачивание файлов: `sv_allowdownload 1`. Для публичного сервера рекомендуется FastDL через `sv_downloadurl`.
+5. Для использования фонарика ночью включите `mp_flashlight 1`.
+
+## Команды
+
+| Команда | Доступ | Назначение |
+|---|---|---|
+| `!daycycle` | Все игроки | Показывает время до ночи или рассвета |
+| `!night` | Администратор | Немедленно включает ночь до возврата к автоматическому режиму |
+| `!day` | Администратор | Немедленно включает день до возврата к автоматическому режиму |
+| `!daycycle_auto` | Администратор | Возвращает автоматическое расписание |
+| `!daycycle_reload` | Администратор (config) | Перечитывает конфигурацию |
+
+## Настройки
+
+Файл: `cfg/sourcemod/daycycle.cfg`
+
+- `sm_daycycle_mode 0` — цикл по таймеру: день 10 минут, ночь 5 минут. Цикл не сбрасывается при смене карт.
+- `sm_daycycle_mode 1` — цикл по часам сервера: ночь с 22:00 до 06:00.
+- `sm_daycycle_darkness` — сила затемнения, диапазон 0–230, по умолчанию 135.
+- `sm_daycycle_transition` — длительность плавного перехода в секундах, по умолчанию 30.
+
+## Важные особенности
+
+- Если игрок отключил цветокоррекцию у себя, ночь для него может выглядеть примерно втрое светлее. Для более одинакового изображения можно установить `sm_daycycle_colorcorrection 0` и `sm_daycycle_darkness 190`.
+- Боты воспринимают темноту так же, как дневное освещение.
+- После установки ресурсов требуется одна смена карты, чтобы клиенты скачали их. После этого переключение режимов не требует перезахода.
+
+## Проверка на сервере
+
+Проверьте следующие сценарии после установки:
+
+1. `!night`: у уже находящихся на сервере игроков темнота нарастает в течение заданного перехода.
+2. Возрождение, начало нового раунда и подключение нового игрока: ночной режим сохраняется.
+3. `!day`: освещение плавно возвращается, туман и небо переключаются обратно.
+4. Небо меняется у уже подключённых игроков.
+5. Вспышка световой гранаты остаётся заметной ночью.
+6. Ночная картинка имеет синеватый оттенок; при заметном красном оттенке следует проверить настройки цветокоррекции.
+
+---
+
+Подробная русская документация, версии окружения и команды: [README_ru.md](README_ru.md).
