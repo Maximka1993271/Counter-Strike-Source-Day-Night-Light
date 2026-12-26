@@ -1,6 +1,6 @@
 ![Day Night Light — Counter-Strike: Source](Screenshot/night_preview.webp)
 
-# Day Night Light
+<h1 align="center">Day Night Light</h1>
 
 <p align="center">Динамический цикл дня и ночи для Counter-Strike: Source</p>
 
