@@ -107,7 +107,7 @@ Main configuration file: `cfg/sourcemod/daycycle.cfg`.
 
 ## Verification status
 
-- Repository documentation and release information: updated for v2.2.0.
+- README documentation: updated for v2.2.0.
 - Source/archive review: performed.
 - SourcePawn 1.12 compilation of v2.2.0: **not yet performed**.
 - Live Counter-Strike: Source server testing: **not yet performed**.
